@@ -1,0 +1,106 @@
+-- Carregar Rayfield UI
+local Rayfield = loadstring(game:HttpGet("https://raw.githubusercontent.com/sourcemaster101/rayfield/master/Source/GUI.lua"))()
+
+-- Função para ativar o hub
+local window = Rayfield:CreateWindow({
+    Name = "Aventurbo Hub", 
+    LoadingTitle = "Carregando Hub Aventurbo...", 
+    LoadingSubtitle = "Por Favor, Aguarde...", 
+    ConfigurationSaving = {
+        Enabled = true,
+        FolderName = nil,
+        FileName = "Aventurbo"
+    },
+    Discord = {
+        Enabled = true,
+        Invite = "https://discord.gg/SEU_DISCORD_AQUI",
+        RememberJoins = true
+    },
+    KeySystem = false, 
+    Key = "ChaveDoScript123"
+})
+
+-- Criando um Tab no menu
+local mainTab = window:CreateTab("Funções de Aventurbo", 4483362458)
+
+-- Exemplo de uma função simples: Voar
+mainTab:CreateButton({
+    Name = "Voar (Fly)",
+    Callback = function()
+        -- Código de voar
+        local player = game.Players.LocalPlayer
+        local character = player.Character or player.CharacterAdded:Wait()
+        local humanoid = character:WaitForChild("Humanoid")
+        
+        local flying = true
+        local bodyVelocity = Instance.new("BodyVelocity")
+        bodyVelocity.MaxForce = Vector3.new(10000, 10000, 10000)
+        bodyVelocity.Velocity = Vector3.new(0, 0, 0)
+        bodyVelocity.Parent = character:WaitForChild("HumanoidRootPart")
+        
+        -- Ativar voo
+        while flying do
+            bodyVelocity.Velocity = Vector3.new(0, 50, 0)
+            wait(0.1)
+        end
+    end
+})
+
+-- Exemplo de função para "espionar" os NPCs
+mainTab:CreateButton({
+    Name = "Espiar NPCs",
+    Callback = function()
+        -- Exemplo básico de espionar NPCs
+        for _, npc in pairs(workspace:GetChildren()) do
+            if npc:IsA("Model") and npc:FindFirstChild("Humanoid") then
+                print("NPC encontrado: " .. npc.Name)
+            end
+        end
+    end
+})
+
+-- Exemplo de teleporte para um local
+mainTab:CreateButton({
+    Name = "Teleporte para a Casa",
+    Callback = function()
+        local character = game.Players.LocalPlayer.Character or game.Players.LocalPlayer.CharacterAdded:Wait()
+        local humanoidRootPart = character:WaitForChild("HumanoidRootPart")
+        -- Aqui você coloca a posição desejada
+        humanoidRootPart.CFrame = CFrame.new(Vector3.new(100, 10, 100))  -- Substitua pelas coordenadas desejadas
+    end
+})
+
+-- Exemplo de uma função que exibe a vida do jogador
+mainTab:CreateButton({
+    Name = "Ver Vida do Jogador",
+    Callback = function()
+        local player = game.Players.LocalPlayer
+        local character = player.Character or player.CharacterAdded:Wait()
+        local humanoid = character:WaitForChild("Humanoid")
+        
+        print("Vida atual do jogador: " .. humanoid.Health)
+    end
+})
+
+-- Exemplo de uma função de "auto-clicker"
+mainTab:CreateButton({
+    Name = "Ativar Auto-Clicker",
+    Callback = function()
+        local mouse = game.Players.LocalPlayer:GetMouse()
+        
+        while true do
+            mouse.Button1Click:Fire()
+            wait(0.1)
+        end
+    end
+})
+
+-- Fechar a interface quando desejar
+mainTab:CreateButton({
+    Name = "Fechar Hub",
+    Callback = function()
+        Rayfield:Destroy()
+    end
+})
+
+}) mouse.Button Get.FreeGamepass()     (Brookhaven)                    
